@@ -1,0 +1,23 @@
+# ── Raw data (too large for GitHub; download from sources listed in data/README.md) ──
+data/NJ_Construction_Permit_Data_*.csv
+data/NJSP_Traffic_Stop_Data_*.csv
+data/ParcelsMODIV/
+
+# ── OS / IDE junk ──
+.DS_Store
+.Rproj.user/
+*.Rproj
+
+# ── R artifacts ──
+.Rhistory
+.RData
+.Rproj.user
+*.Rcheck/
+*_cache/
+/cache/
+
+# ── Intermediate / non-published outputs ──
+outputs/
+
+# ── tt.csv (scratch file) ──
+data/tt.csv

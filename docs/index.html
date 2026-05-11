@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morristown Data — Maps</title>
+<style>
+  :root {
+    --fg:        #1a1a1a;
+    --fg-muted:  #5a5a5a;
+    --bg:        #fafaf7;
+    --card-bg:   #ffffff;
+    --border:    #e6e3dc;
+    --accent:    #2f5d3a;
+    --accent-bg: #eaf2ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  header {
+    padding: 56px 24px 24px;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 34px;
+    letter-spacing: -0.02em;
+  }
+  header p.tagline {
+    margin: 0;
+    color: var(--fg-muted);
+    font-size: 17px;
+  }
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 16px 24px 64px;
+  }
+  section.maps {
+    margin-top: 24px;
+  }
+  section.maps h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg-muted);
+    margin: 32px 0 12px;
+  }
+  ul.map-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+  li.map-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  li.map-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  li.map-card a {
+    text-decoration: none;
+    color: var(--fg);
+    display: block;
+  }
+  li.map-card .title {
+    font-weight: 600;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  li.map-card .desc {
+    color: var(--fg-muted);
+    font-size: 14.5px;
+    margin: 0;
+  }
+  li.map-card .meta {
+    color: var(--fg-muted);
+    font-size: 12.5px;
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  li.placeholder {
+    background: transparent;
+    border: 1px dashed var(--border);
+    color: var(--fg-muted);
+    font-size: 14.5px;
+  }
+  li.placeholder:hover {
+    transform: none;
+    border-color: var(--border);
+  }
+  footer {
+    color: var(--fg-muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  footer a {
+    color: var(--fg-muted);
+  }
+  .scope-badge {
+    display: inline-block;
+    background: var(--accent-bg);
+    color: var(--accent);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Morristown Data</h1>
+  <p class="tagline">
+    Open-data maps of Morristown Town, Morris Township, and Morris Plains.
+  </p>
+</header>
+
+<main>
+
+  <section class="maps">
+    <h2>Maps</h2>
+    <ul class="map-list">
+
+      <li class="map-card">
+        <a href="maps/morristown_construction_permits.html">
+          <div class="title">Construction permits, 2021–present</div>
+          <p class="desc">
+            Every construction permit issued in the Morristown area since 2021,
+            placed on its parcel. Filter by permit type, click a point for
+            details (block/lot, address, project cost, date).
+          </p>
+          <div class="meta">
+            <span class="scope-badge">3 munis</span>
+            Source: NJ DCA permits + NJ Office of GIS parcels
+          </div>
+        </a>
+      </li>
+
+      <li class="map-card placeholder">
+        More maps coming — NJ State Police stops, parcel/zoning views,
+        municipal property assessments, and others as datasets are added.
+      </li>
+
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  Built with R (sf + leaflet). Data is public; sources are noted on each map.
+</footer>
+
+</body>
+</html>
