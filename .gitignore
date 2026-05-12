@@ -2,6 +2,9 @@
 data/NJ_Construction_Permit_Data_*.csv
 data/NJSP_Traffic_Stop_Data_*.csv
 data/ParcelsMODIV/
+# Statewide NJ precinct GeoJSON (~97 MB) — re-downloaded on first run of
+# scripts/03_election_precinct_map.R; do not commit.
+data/NJ-precincts-with-results.geojson
 
 # ── OS / IDE junk ──
 .DS_Store

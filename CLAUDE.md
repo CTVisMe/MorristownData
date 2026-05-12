@@ -106,6 +106,7 @@ becoming a downstream "column not found" mystery.
 | `data/NJ_Construction_Permit_Data_20260501.csv`   | ~2.7M       | Statewide NJ DCA construction permits 1980s–2026. Filter by `Muni Code`. No qualifier column.  |
 | `data/ParcelsMODIV/ParcelsMODIV.shp`              | ~183K       | NJ Office of GIS parcel polygons, Morris County only. EPSG:3424 (NJ State Plane US Feet).      |
 | `data/NJSP_Traffic_Stop_Data_2020_20260501.csv`   | ~399K       | NJ State Police stops, 2020+. Geographic info is **only Troop + Station** — no lat/lon, no muni. NJSP doesn't patrol inside Morristown (Morristown PD does), so this won't show city-level activity. |
+| `data/NJ-precincts-with-results.geojson`          | ~6K NJ precincts | Downloaded on first run of `03_election_precinct_map.R` from NYT GitHub (free/open). Fields: `GEOID` (`34027-{id}` for Morris Co.), `votes_dem` (Harris), `votes_rep` (Trump), `votes_total`, `pct_dem_lead`. Official NJ precinct boundaries. |
 
 Permit ↔ parcel join key: `(MuniID, Block, Lot)`, all as **strings** (lots
 have decimals like `7.07` for condo units — never coerce to numeric).
@@ -121,6 +122,12 @@ qualifier mismatches.
    to parcel centroids, builds an interactive leaflet map. Output:
    `docs/maps/morristown_construction_permits.html` and
    `outputs/morristown_permits_geocoded.csv`.
+3. `scripts/03_election_precinct_map.R` — downloads NYT 2024 presidential
+   precinct GeoJSON on first run (cached to `data/`), dissolves parcel
+   polygons to get municipality boundaries, spatial-joins precincts to the
+   3-muni study area, builds a red/white/blue choropleth. Output:
+   `docs/maps/morristown_election_2024.html` and
+   `data/filtered/precincts_morristown_area.geojson`.
 
 ## Open follow-ups (for future sessions)
 
